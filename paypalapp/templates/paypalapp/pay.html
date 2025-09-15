@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pay with PayPal</title>
+<style>
+/* Background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+    margin: 0;
+    padding: 40px;
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #ffffffcc;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    backdrop-filter: blur(10px);
+}
+
+/* Title */
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* Product card */
+.product {
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Product text */
+.product strong {
+    font-size: 18px;
+    color: #0070ba;
+}
+.product p {
+    margin: 5px 0;
+    color: #444;
+    font-size: 15px;
+}
+
+/* Pay button */
+button {
+    background: linear-gradient(135deg, #0070ba, #00aaff);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+button:hover {
+    background: linear-gradient(135deg, #005fa3, #008ecc);
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .product {
+        flex-direction: column;
+        text-align: center;
+    }
+    button {
+        margin-top: 15px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>🛒 Available Products</h2>
+    {% for product in products %}
+    <div class="product">
+        <div>
+            <strong>{{ product.name }}</strong>
+            <p>${{ product.price }}</p>
+            <p>{{ product.description }}</p>
+        </div>
+        <div>
+            <form action="{% url 'create_payment' product.id %}" method="post">{% csrf_token %}
+                <button type="submit">💳 Pay with PayPal</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>
